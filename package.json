@@ -1,0 +1,12 @@
+{
+  "name": "mora-magic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mora Magic KFT. weboldal online időpontfoglalással",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  }
+}

@@ -1,0 +1,218 @@
+/* Mora Magic KFT. – Health Center (Tooplate) inspired style */
+:root{
+  --green:#a5c422;
+  --green-dark:#8fab14;
+  --dark:#252525;
+  --text:#757575;
+  --soft:#f9f9f9;
+  --line:#ececec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Poppins',sans-serif;color:var(--text);font-size:15px;line-height:1.8;background:#fff;overflow-x:hidden}
+h1,h2,h3,h4{color:var(--dark);font-weight:500;line-height:1.3}
+a{color:var(--green);text-decoration:none;transition:.3s}
+a:hover{color:var(--dark)}
+img{max-width:100%}
+
+/* preloader */
+.preloader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.preloader.hide{opacity:0;pointer-events:none}
+.spinner-rotate{display:block;width:44px;height:44px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* top bar */
+.topbar{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:#999}
+.topbar-info span{margin-left:22px}
+.topbar-info i{color:var(--green);margin-right:5px}
+.topbar a{color:#999}
+.topbar a:hover{color:var(--green)}
+
+/* navbar */
+.main-nav{background:#fff;padding:14px 0;transition:.3s}
+.main-nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,.08);padding:8px 0}
+.navbar-brand{font-size:22px;font-weight:600;color:var(--dark)!important;letter-spacing:.3px}
+.navbar-brand small{font-size:13px;color:var(--text);font-weight:400}
+.brand-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--green);color:#fff;border-radius:3px;margin-right:4px;font-weight:600}
+.main-nav .nav-link{color:var(--dark);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px!important}
+.main-nav .nav-link:hover,.main-nav .nav-link.active{color:var(--green)}
+.appointment-btn .nav-link{background:var(--green);color:#fff!important;border-radius:3px;margin-left:12px}
+.appointment-btn .nav-link:hover{background:var(--dark)}
+.navbar-toggler{border:0;padding:6px;box-shadow:none!important}
+.toggler-bar{display:block;width:24px;height:2px;background:var(--dark);margin:5px 0}
+
+/* buttons */
+.section-btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:3px;padding:13px 30px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;transition:.3s;cursor:pointer}
+.section-btn:hover{background:var(--dark);color:#fff}
+.section-btn.light{background:#fff;color:var(--dark)}
+.section-btn.light:hover{background:var(--dark);color:#fff}
+.section-btn:disabled{opacity:.6;cursor:wait}
+
+/* hero */
+.hero{position:relative;height:650px;overflow:hidden;background:#333}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.hero-slide.active{opacity:1;animation:zoom 8s ease forwards}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero-slide::before{content:"";position:absolute;inset:0;background:rgba(20,20,20,.45)}
+.hero-slide .container{position:relative;z-index:2}
+.caption{max-width:620px}
+.caption h3{color:#fff;font-size:20px;font-weight:300;margin-bottom:10px}
+.caption h1{color:#fff;font-size:50px;font-weight:500;margin-bottom:30px}
+.hero-slide.active .caption>*{animation:fadeUp .9s both}
+.hero-slide.active .caption h1{animation-delay:.2s}
+.hero-slide.active .caption a{animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-dots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px}
+.hero-dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.hero-dots button.active{background:#fff}
+
+/* sections */
+.section{padding:100px 0}
+.bg-soft{background:var(--soft)}
+.section-title{font-size:36px;margin-bottom:22px}
+.section-title span{color:var(--green)}
+.section-lead{max-width:640px;margin:0 auto}
+
+/* about */
+.profile{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+.profile img{width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:12% 18%}
+.profile figcaption{color:var(--dark);font-weight:500;font-size:17px}
+.profile p{margin:0;font-size:13px}
+.about-image{position:relative}
+.about-image img{width:100%;height:440px;object-fit:cover;border-radius:3px}
+.about-badge{position:absolute;left:-20px;bottom:30px;background:var(--green);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 25px rgba(0,0,0,.15);line-height:1.4}
+.about-badge i{font-size:28px}
+
+/* service cards (news-thumb style) */
+.news-thumb{background:#fff;height:100%;box-shadow:0 2px 15px rgba(0,0,0,.05);transition:.3s}
+.news-thumb:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.news-img{overflow:hidden;height:220px}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.news-thumb:hover .news-img img{transform:scale(1.08)}
+.news-info{padding:28px 30px 32px}
+.news-info .tag{font-size:12px;text-transform:uppercase;color:var(--green);font-weight:500;letter-spacing:.5px}
+.news-info h3{font-size:21px;margin:6px 0 12px}
+.news-info .more{font-size:13px;font-weight:500;text-transform:uppercase}
+.feature-list{background:#fff;padding:30px;height:100%;box-shadow:0 2px 15px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:20px}
+.feature{display:flex;gap:16px}
+.feature i{flex:0 0 48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(165,196,34,.12);color:var(--green);border-radius:50%;font-size:18px}
+.feature h4{font-size:16px;margin:2px 0 0}
+.feature p{margin:0;font-size:14px}
+.feature-list .section-btn{margin-top:auto}
+
+/* team */
+.team-photo{height:100%;min-height:380px;overflow:hidden;border-radius:3px}
+.team-photo img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.team-photo:hover img{transform:scale(1.03)}
+.team-card{background:var(--soft);padding:32px;border-bottom:3px solid var(--green);flex:1;transition:.3s}
+.team-card:hover{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.team-card h3{font-size:22px;margin:0}
+.team-card .role{color:var(--green);font-size:14px}
+.team-card p{margin:12px 0 14px}
+.team-contact a{font-size:14px;color:var(--dark)}
+.team-contact a:hover{color:var(--green)}
+.team-contact i{color:var(--green);margin-right:6px}
+
+/* booking */
+.appointment{background:var(--soft)}
+.appointment-box{background:#fff;box-shadow:0 5px 30px rgba(0,0,0,.06)}
+.appointment-side{background:var(--dark) url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=60') center/cover;position:relative;padding:45px;color:#ddd}
+.appointment-side::before{content:"";position:absolute;inset:0;background:rgba(37,37,37,.9)}
+.appointment-side>*{position:relative}
+.appointment-side h2{color:#fff;font-size:30px}
+.appointment-side label{display:block;color:#fff;font-size:13px;margin:16px 0 6px;font-weight:500}
+.appointment-side .form-control{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:3px;padding:11px 14px;font-size:14px}
+.appointment-side .form-control::placeholder{color:#aaa}
+.appointment-side .form-control:focus{border-color:var(--green);box-shadow:none;background:rgba(255,255,255,.12)}
+.appointment-side select option{color:var(--dark)}
+.summary{margin:22px 0 16px;padding:14px;border-left:3px solid var(--green);background:rgba(255,255,255,.06);font-size:14px;color:#fff}
+.form-msg{margin:14px 0 0;font-size:14px;min-height:1px}
+.form-msg.ok{color:#cde76a}
+.form-msg.err{color:#ff9b9b}
+.appointment-calendar{padding:45px}
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.calendar-header h3{font-size:22px;margin:0;text-transform:capitalize}
+.cal-nav{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:3px;color:var(--dark);transition:.3s}
+.cal-nav:hover{background:var(--green);border-color:var(--green);color:#fff}
+.weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.weekdays span{text-align:center;font-size:12px;font-weight:500;color:var(--dark);text-transform:uppercase}
+.calendar-grid{margin-top:8px}
+.day{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;font-size:14px;color:var(--dark);cursor:pointer;transition:.2s;background:#fff}
+.day.open{border-color:rgba(165,196,34,.5);background:rgba(165,196,34,.07)}
+.day.open:hover{background:var(--green);color:#fff}
+.day.disabled{color:#ccc;background:var(--soft);cursor:not-allowed}
+.day.selected{background:var(--green)!important;color:#fff;border-color:var(--green)}
+.day.empty{border:0;background:transparent;cursor:default}
+.cal-note{font-size:12px;margin:12px 0 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
+.dot.open{background:rgba(165,196,34,.5)}
+.dot.closed{background:#e5e5e5}
+.cal-note .dot:first-child{margin-left:0}
+.times-title{font-size:17px;margin:28px 0 12px}
+.time-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.time{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:3px;font-size:14px;cursor:pointer;transition:.2s;color:var(--dark);background:#fff}
+.time:hover{border-color:var(--green);color:var(--green)}
+.time.selected{background:var(--green);color:#fff;border-color:var(--green)}
+.time.full{background:var(--soft);color:#ccc;text-decoration:line-through;cursor:not-allowed}
+.hint{grid-column:1/-1;margin:0;font-size:14px}
+
+/* reviews cta */
+.reviews-cta{background:var(--green);color:#fff;padding:80px 0}
+.reviews-cta h2{color:#fff;font-size:34px}
+.reviews-cta .stars{color:#fff;font-size:20px;letter-spacing:4px;margin-bottom:10px}
+.reviews-cta p{margin-bottom:28px}
+
+/* map */
+.map iframe{display:block;width:100%;height:420px;border:0;filter:grayscale(.3)}
+
+/* footer */
+.site-footer{padding:80px 0 30px;background:#fff;border-top:1px solid var(--line)}
+.site-footer h4{font-size:19px;margin-bottom:22px}
+.contact-info{list-style:none;padding:0;margin:0}
+.contact-info li{margin-bottom:6px}
+.contact-info i{color:var(--green);width:22px}
+.footer-item{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.footer-item img{width:70px;height:70px;object-fit:cover}
+.footer-item a{display:block;color:var(--dark);font-weight:500}
+.footer-item a:hover{color:var(--green)}
+.footer-item span{font-size:13px}
+.opening-hours{list-style:none;padding:0;margin:0}
+.opening-hours li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.opening-hours span{color:var(--dark);font-weight:500}
+.opening-hours .closed{color:#bbb;font-weight:400}
+.footer-bottom{margin-top:60px;padding-top:25px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.footer-bottom p{margin:0}
+.disclaimer{color:#aaa}
+.angle-up{width:42px;height:42px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.angle-up:hover{background:var(--dark);color:#fff}
+
+/* sticky book */
+.sticky-book{position:fixed;right:24px;bottom:24px;z-index:999;background:var(--green);color:#fff;padding:13px 22px;border-radius:40px;font-size:14px;font-weight:500;box-shadow:0 10px 25px rgba(0,0,0,.2);opacity:0;transform:translateY(20px);pointer-events:none;transition:.4s}
+.sticky-book.show{opacity:1;transform:none;pointer-events:auto}
+.sticky-book:hover{background:var(--dark);color:#fff}
+
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.15s}
+.delay-2{transition-delay:.3s}
+
+/* responsive */
+@media(max-width:991px){
+  .topbar{display:none}
+  .hero{height:520px}
+  .caption h1{font-size:36px}
+  .section{padding:70px 0}
+  .section-title{font-size:30px}
+  .appointment-btn .nav-link{margin:8px 0 0;display:inline-block}
+  .about-badge{left:15px}
+  .navbar-collapse{padding-top:10px}
+}
+@media(max-width:575px){
+  .caption h1{font-size:29px}
+  .appointment-side,.appointment-calendar{padding:28px 20px}
+  .weekdays,.calendar-grid{gap:4px}
+  .day{font-size:13px}
+  .about-image img{height:300px}
+  .sticky-book{right:14px;bottom:14px;padding:11px 18px}
+}
